@@ -1,0 +1,207 @@
+# Cybersecurity Fundamentals
+
+## What is a Buffer Overflow?
+A buffer overflow occurs when a program writes more data to a buffer than it can hold. The excess data overflows into adjacent memory, potentially corrupting data, crashing the program, or allowing arbitrary code execution.
+
+### Stack-based Buffer Overflow
+In a stack-based buffer overflow, the overflow happens in the stack segment of memory. An attacker can overwrite the return address of a function, redirecting execution to malicious code (shellcode).
+
+```c
+// Vulnerable code
+void vulnerable(char *input) {
+    char buffer[64];
+    strcpy(buffer, input);  // No bounds checking!
+    return;
+}
+```
+
+```c
+// Fixed code
+void safe(char *input) {
+    char buffer[64];
+    strncpy(buffer, input, sizeof(buffer) - 1);
+    buffer[sizeof(buffer) - 1] = '\0';
+    return;
+}
+```
+
+### Heap-based Buffer Overflow
+Heap overflows corrupt dynamically allocated memory. They can be used to overwrite function pointers or exploit heap metadata.
+
+## What is SQL Injection?
+SQL injection is a code injection technique that exploits vulnerabilities in database queries. An attacker can insert or "inject" malicious SQL statements into input fields.
+
+### Types of SQL Injection
+
+1. **In-band (Classic)**: The attacker uses the same channel to inject and retrieve data.
+   - Error-based: Extracts data from database error messages
+   - Union-based: Uses UNION SELECT to combine results
+
+2. **Inferential (Blind)**: No data is returned directly. The attacker infers data from behavior.
+   - Boolean-based: Sends true/false queries and observes page differences
+   - Time-based: Uses sleep/delay functions and measures response time
+
+3. **Out-of-band**: Data is retrieved through a different channel (DNS, HTTP).
+
+### Example Attack
+```sql
+-- Normal query
+SELECT * FROM users WHERE username = 'admin' AND password = 'password123';
+
+-- Injection attack
+-- Input: admin' OR '1'='1' --
+SELECT * FROM users WHERE username = 'admin' OR '1'='1' --' AND password = 'password123';
+```
+
+### Prevention
+- Use parameterized queries / prepared statements
+- Use ORM frameworks with built-in protection
+- Input validation and sanitization
+- Least privilege database accounts
+- Web Application Firewall (WAF)
+
+## What is XSS?
+Cross-Site Scripting (XSS) is a vulnerability that allows attackers to inject malicious scripts into web pages viewed by other users.
+
+### Three Types of XSS
+
+1. **Stored (Persistent)**: The script is stored on the server (e.g., in a database). Every user who views the page executes the script.
+
+2. **Reflected (Non-persistent)**: The script is embedded in a URL and reflected off the web server. The victim must click the crafted link.
+
+3. **DOM-based**: The vulnerability is in the client-side JavaScript, not the server.
+
+### Prevention
+- Output encoding / escaping
+- Content Security Policy (CSP)
+- Input validation
+- HttpOnly cookies
+
+## What is a DDoS Attack?
+A Distributed Denial of Service attack uses multiple compromised systems (botnet) to flood a target with traffic, making it unavailable to legitimate users.
+
+### Common DDoS Attacks
+- **Volumetric**: UDP flood, ICMP flood, amplification attacks (DNS, NTP, memcached)
+- **Protocol**: SYN flood, Ping of Death, Slowloris
+- **Application Layer**: HTTP flood, Slow POST, Zero-day attacks
+
+### Mitigation
+- Traffic scrubbing services (Cloudflare, AWS Shield)
+- Rate limiting
+- SYN cookies
+- Anycast network distribution
+- Behavioral analysis
+
+## What is Phishing?
+Phishing is a social engineering attack where attackers impersonate trusted entities to steal sensitive information like credentials, credit card numbers, or personal data.
+
+### Types
+- **Email phishing**: Mass emails impersonating trusted brands
+- **Spear phishing**: Targeted attacks on specific individuals
+- **Whaling**: Targeting high-profile executives
+- **Smishing**: SMS-based phishing
+- **Vishing**: Voice call phishing
+
+### Detection Indicators
+- Suspicious sender domains
+- Urgency or fear tactics
+- Mismatched URLs
+- Generic greetings
+- Unexpected attachments
+
+## What is Ransomware?
+Ransomware is malware that encrypts files and demands payment for decryption. Modern ransomware also threatens to leak stolen data (double extortion).
+
+### Notable Families
+- WannaCry: Exploited EternalBlue (SMBv1)
+- Ryuk: Targeted enterprise environments
+- LockBit: RaaS (Ransomware-as-a-Service)
+- REvil: Steal-and-leak tactics
+
+### Prevention
+- Regular backups (offline, immutable)
+- Patch management
+- Email filtering
+- EDR/XDR solutions
+- Network segmentation
+- User training
+
+## What is privilege escalation?
+Privilege escalation is the act of exploiting a bug, design flaw, or configuration oversight to gain elevated access to resources that are normally protected.
+
+### Vertical vs Horizontal
+- **Vertical**: Moving from lower privilege to higher privilege (user to root)
+- **Horizontal**: Accessing resources of another user at the same privilege level
+
+### Common Techniques
+- Kernel exploits
+- SUID/SGID binaries
+- Scheduled tasks
+- Unquoted service paths
+- DLL hijacking
+- Credential dumping
+
+## What is Metasploit?
+Metasploit is a penetration testing framework that provides information about security vulnerabilities and aids in penetration testing and IDS signature development.
+
+### Key Components
+- **Modules**: exp- loits, payloads, encoders, nop generators
+- **Meterpreter**: Advanced payload that runs in memory
+- **MSFconsole**: Primary interface
+- **MSFvenom**: Payload generator
+
+### Basic Workflow
+```bash
+msfconsole
+search type:exploit name:ssh
+use exploit/unix/ssh/sshexec
+set RHOSTS 192.168.1.100
+set USERNAME admin
+set PASSWORD password
+set PAYLOAD cmd/unix/reverse
+exploit
+```
+
+## What is Nmap?
+Nmap (Network Mapper) is a security scanner used to discover hosts and services on a computer network.
+
+### Common Scans
+```bash
+# Quick scan
+nmap -F 192.168.1.0/24
+
+# Full scan with service detection
+nmap -sV -sC -O 192.168.1.100
+
+# Stealth SYN scan
+nmap -sS 192.168.1.0/24
+
+# UDP scan
+nmap -sU 192.168.1.100
+
+# Aggressive scan
+nmap -A 192.168.1.100
+```
+
+## What is Wireshark?
+Wireshark is a network protocol analyzer that captures and displays packet data in real time. It is the de facto standard for network troubleshooting and analysis.
+
+### Key Features
+- Live capture and offline analysis
+- Deep inspection of hundreds of protocols
+- Rich VoIP analysis
+- Display filters
+- Decryption support for many protocols
+
+## What is OSINT?
+Open Source Intelligence (OSINT) is the collection and analysis of information gathered from public sources to produce actionable intelligence.
+
+### Sources
+- Social media profiles
+- Public records
+- Job postings
+- Conference presentations
+- Code repositories (GitHub)
+- Domain WHOIS records
+- DNS records
+- Search engine dorking

@@ -1,0 +1,280 @@
+# Python Programming Guide
+
+## Variables and Data Types
+Python is dynamically typed. Variables are created when you assign a value to them.
+
+```python
+# Integer
+x = 42
+# Float
+pi = 3.14159
+# String
+name = "NOAH"
+# Boolean
+active = True
+# None (null)
+result = None
+# List
+numbers = [1, 2, 3, 4, 5]
+# Tuple
+point = (10, 20)
+# Dictionary
+person = {"name": "Alice", "age": 30}
+# Set
+unique = {1, 2, 3}
+```
+
+## Control Flow
+
+### If/Else Statements
+```python
+score = 85
+if score >= 90:
+    grade = "A"
+elif score >= 80:
+    grade = "B"
+elif score >= 70:
+    grade = "C"
+else:
+    grade = "F"
+```
+
+### Loops
+```python
+# For loop
+for i in range(10):
+    print(f"Count: {i}")
+
+# While loop
+count = 0
+while count < 5:
+    print(count)
+    count += 1
+
+# List comprehension
+squares = [x**2 for x in range(10)]
+evens = [x for x in range(100) if x % 2 == 0]
+```
+
+## Functions
+
+```python
+def greet(name: str, greeting: str = "Hello") -> str:
+    """Greet a person with a custom greeting."""
+    return f"{greeting}, {name}!"
+
+# Call with positional argument
+print(greet("World"))
+# Call with keyword argument
+print(greet("NOAH", greeting="Hi"))
+
+# Lambda functions
+square = lambda x: x**2
+print(square(5))  # 25
+
+# Map and filter
+nums = [1, 2, 3, 4, 5]
+squared = list(map(lambda x: x**2, nums))
+evens = list(filter(lambda x: x % 2 == 0, nums))
+```
+
+## Classes and OOP
+
+```python
+class Animal:
+    def __init__(self, name: str, sound: str):
+        self.name = name
+        self.sound = sound
+
+    def speak(self) -> str:
+        return f"{self.name} says {self.sound}"
+
+class Dog(Animal):
+    def __init__(self, name: str):
+        super().__init__(name, "Woof")
+
+    def fetch(self):
+        return f"{self.name} fetches the ball!"
+
+# Usage
+dog = Dog("Rex")
+print(dog.speak())   # Rex says Woof
+print(dog.fetch())  # Rex fetches the ball!
+```
+
+## Error Handling
+
+```python
+try:
+    result = 10 / 0
+except ZeroDivisionError as e:
+    print(f"Error: {e}")
+except Exception as e:
+    print(f"Unexpected: {e}")
+else:
+    print(f"Result: {result}")
+finally:
+    print("Cleanup")
+```
+
+## File I/O
+
+```python
+# Read a file
+with open("data.txt", "r") as f:
+    content = f.read()
+
+# Read lines
+with open("data.txt", "r") as f:
+    for line in f:
+        print(line.strip())
+
+# Write a file
+with open("output.txt", "w") as f:
+    f.write("Hello NOAH\n")
+
+# Append
+with open("log.txt", "a") as f:
+    f.write("New entry\n")
+
+# JSON
+import json
+data = {"name": "NOAH", "version": 2.0}
+with open("config.json", "w") as f:
+    json.dump(data, f, indent=2)
+
+with open("config.json", "r") as f:
+    loaded = json.load(f)
+```
+
+## Decorators
+
+```python
+import time
+from functools import wraps
+
+def timing(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        elapsed = time.time() - start
+        print(f"{func.__name__} took {elapsed:.4f}s")
+        return result
+    return wrapper
+
+@timing
+def slow_function():
+    time.sleep(1)
+    return "Done"
+
+# Context managers
+class Timer:
+    def __enter__(self):
+        self.start = time.time()
+        return self
+    def __exit__(self, *args):
+        self.elapsed = time.time() - self.start
+        print(f"Elapsed: {self.elapsed:.4f}s")
+
+with Timer():
+    # Code to time
+    pass
+```
+
+## Async Programming
+
+```python
+import asyncio
+
+async def fetch_data(url: str) -> str:
+    await asyncio.sleep(1)  # Simulate network request
+    return f"Data from {url}"
+
+async def main():
+    tasks = [
+        fetch_data("http://api1.com"),
+        fetch_data("http://api2.com"),
+        fetch_data("http://api3.com"),
+    ]
+    results = await asyncio.gather(*tasks)
+    for r in results:
+        print(r)
+
+asyncio.run(main())
+```
+
+## Working with Data
+
+```python
+import numpy as np
+import pandas as pd
+
+# Create a DataFrame
+df = pd.DataFrame({
+    "name": ["Alice", "Bob", "Charlie"],
+    "age": [25, 30, 35],
+    "score": [85, 92, 78]
+})
+
+# Filter
+top = df[df["score"] > 80]
+
+# Group and aggregate
+stats = df.groupby("age")["score"].mean()
+
+# NumPy arrays
+arr = np.array([1, 2, 3, 4, 5])
+mean = np.mean(arr)
+std = np.std(arr)
+matrix = np.random.randn(3, 3)
+```
+
+## HTTP Requests
+
+```python
+import requests
+
+# GET request
+response = requests.get("https://api.example.com/data")
+data = response.json()
+
+# POST request
+response = requests.post("https://api.example.com/users",
+    json={"name": "NOAH", "role": "assistant"})
+
+# Headers
+headers = {"Authorization": "Bearer token123"}
+response = requests.get("https://api.example.com/secure",
+    headers=headers)
+
+# With session
+with requests.Session() as session:
+    session.headers.update({"User-Agent": "NOAH/1.0"})
+    response = session.get("https://api.example.com/data")
+```
+
+## Command Line Tools
+
+```python
+import argparse
+
+def main():
+    parser = argparse.ArgumentParser(description="NOAH CLI tool")
+    parser.add_argument("--input", required=True, help="Input file")
+    parser.add_argument("--output", default="out.txt", help="Output file")
+    parser.add_argument("--verbose", action="store_true")
+    args = parser.parse_args()
+
+    if args.verbose:
+        print(f"Reading: {args.input}")
+
+    with open(args.input) as f:
+        data = f.read()
+
+    with open(args.output, "w") as f:
+        f.write(data.upper())
+
+if __name__ == "__main__":
+    main()
+```

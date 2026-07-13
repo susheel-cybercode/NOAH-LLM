@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+.venv/
+env/
+
+# Model checkpoints (too large for git)
+*.pt
+*.bin
+*.safetensors
+
+# Tokenizer (regenerable)
+training_data/noah_tokenizer.json
+training_data/all_text_for_tokenizer.txt
+
+# Large generated/combined data
+training_data/all_training_data.txt
+training_data/combined_training_data.txt
+training_data/expanded_training_data.txt
+training_data/sample_*.txt
+training_data/wikipedia_*.txt
+training_data/wikipedia_abstracts.xml.gz
+
+# Large training data subdirectories (cloned repos, wordlists)
+training_data/coding/
+training_data/cybersecurity/
+training_data/arxiv/
+training_data/books/
+training_data/computer_vision/
+training_data/psychology/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+nohup.out
+
+# Temp
+/tmp/
+*.tmp
